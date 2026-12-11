@@ -1,0 +1,32 @@
+name: smoke-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Byte-compile the scripts
+        run: python -m py_compile ternary_pf_solver.py validation_plots.py compare_evaporation_precipitation.py figure_style.py
+      - name: Short pipeline run (contact angle, evaporation only, precipitation)
+        env:
+          SMOKE: "1"
+          ONLY: "ca evap ep"
+        run: bash run_manuscript.sh
+      - name: Check the figures of these steps
+        run: |
+          for f in fig_energy_law_contact_angle fig_evaporation_vs_precipitation \
+                   fig_interfaces_sessile_precipitation fig_diagnostics_sessile_precipitation \
+                   fig_energy_law_sessile_precipitation; do
+            test -f "smoke_figures/main/$f.png" && test -f "smoke_figures/main/$f.pdf" || { echo "missing $f"; exit 1; }
+          done

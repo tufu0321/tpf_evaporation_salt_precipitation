@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Ternary phase-field solver for evaporation-induced salt precipitation"
+version: 1.4.0
+license: MIT
+date-released: 2026-12-11
+type: software
+repository-code: "https://github.com/tufu0321/tpf_evaporation_salt_precipitation"
+authors:
+  - family-names: Ghosh
+    given-names: Tufan
+  - family-names: Helmig
+    given-names: Rainer
+  - family-names: Rohde
+    given-names: Christian
+keywords:
+  - phase-field
+  - salt precipitation
+  - evaporation
+  - finite-volume method
+  - sharp-interface limit
+preferred-citation:
+  type: article
+  title: "A ternary phase-field model for evaporation-induced salt precipitation: Sharp-interface asymptotics and numerical verification"
+  authors:
+    - family-names: Ghosh
+      given-names: Tufan
+    - family-names: Helmig
+      given-names: Rainer
+    - family-names: Rohde
+      given-names: Christian
+  journal: "International Journal of Multiphase Flow"
+  status: in-preparation

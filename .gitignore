@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Simulation output (reproducible with run_manuscript.sh)
+manuscript_final_run/
+figures/
+smoke_run/
+smoke_figures/
+tpf_output/
+quick_run/
